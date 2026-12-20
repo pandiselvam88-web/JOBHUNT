@@ -1,0 +1,372 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Job | JOBHUNT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #263247;
+        }
+
+        .navbar {
+            background: #1746a2;
+            padding: 13px 0;
+        }
+
+        .navbar-brand {
+            letter-spacing: 1px;
+        }
+
+        .page-heading h2 {
+            color: #172b4d;
+        }
+
+        .form-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .form-card .card-body {
+            background: #ffffff;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px 14px;
+            border-radius: 9px;
+            border: 1px solid #dce3ee;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #1746a2;
+            box-shadow: 0 0 0 3px rgba(23, 70, 162, 0.12);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .section-title {
+            color: #1746a2;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            background: #1746a2;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 9px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .submit-btn:hover {
+            background: #10377f;
+            color: white;
+        }
+
+        .cancel-btn {
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .required-star {
+            color: #dc3545;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: #8490a3;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 576px) {
+            .form-card .card-body {
+                padding: 22px !important;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="/">JOBHUNT.</a>
+
+        <a href="{% url 'recruiter_dashboard' %}" class="btn btn-light btn-sm fw-semibold">
+            Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="container py-5">
+
+    <div class="text-center mb-4 page-heading">
+        <h2 class="fw-bold">Edit Job Details</h2>
+        <p class="text-muted">
+            Update your job information and keep your listing up to date.
+        </p>
+    </div>
+
+    <div class="card form-card shadow-sm">
+
+        <div class="card-body p-4 p-md-5">
+
+            {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endif %}
+
+            <form method="POST" id="editJobForm">
+
+                {% csrf_token %}
+
+                <h5 class="section-title">Job Information</h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Job Title <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="title"
+                               class="form-control"
+                               value="{{ job.title }}"
+                               placeholder="Example: Python Developer"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Company Name <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="company_name"
+                               class="form-control"
+                               value="{{ job.company_name }}"
+                               placeholder="Enter company name"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Location <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="location"
+                               class="form-control"
+                               value="{{ job.location }}"
+                               placeholder="Example: Chennai"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Job Category <span class="required-star">*</span>
+                        </label>
+
+                        <select name="category" class="form-select" required>
+                            <option value="">Select Category</option>
+
+                            {% for value, label in category_choices %}
+                                <option value="{{ value }}"
+                                    {% if job.category == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Job Type <span class="required-star">*</span>
+                        </label>
+
+                        <select name="job_type" class="form-select" required>
+                            {% for value, label in job_type_choices %}
+                                <option value="{{ value }}"
+                                    {% if job.job_type == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Minimum Salary (₹)</label>
+
+                        <input type="number"
+                               name="salary_min"
+                               id="salary_min"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               value="{{ job.salary_min|default_if_none:'' }}"
+                               placeholder="Minimum salary">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Maximum Salary (₹)</label>
+
+                        <input type="number"
+                               name="salary_max"
+                               id="salary_max"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               value="{{ job.salary_max|default_if_none:'' }}"
+                               placeholder="Maximum salary">
+
+                        <div class="form-note">
+                            Maximum salary should be greater than or equal to minimum salary.
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Experience <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="experience"
+                               class="form-control"
+                               value="{{ job.experience }}"
+                               placeholder="Example: 1-2 Years"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Application Deadline</label>
+
+                        <input type="date"
+                               name="deadline"
+                               class="form-control"
+                               value="{{ job.deadline|date:'Y-m-d' }}">
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="section-title">Job Description</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Description <span class="required-star">*</span>
+                    </label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Explain the job role and responsibilities..."
+                              required>{{ job.description }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Requirements <span class="required-star">*</span>
+                    </label>
+
+                    <textarea name="requirements"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Enter job requirements..."
+                              required>{{ job.requirements }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        Required Skills <span class="required-star">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="skills"
+                           class="form-control"
+                           value="{{ job.skills }}"
+                           placeholder="Example: Python, Django, HTML, CSS"
+                           required>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit" class="btn submit-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'recruiter_dashboard' %}"
+                       class="btn btn-outline-secondary cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById("editJobForm").addEventListener("submit", function(event) {
+
+        const minSalary = document.getElementById("salary_min").value;
+        const maxSalary = document.getElementById("salary_max").value;
+
+        if (minSalary !== "" && maxSalary !== "") {
+
+            if (Number(maxSalary) < Number(minSalary)) {
+                event.preventDefault();
+                alert("Maximum salary cannot be less than minimum salary.");
+            }
+        }
+
+    });
+</script>
+
+</body>
+</html>

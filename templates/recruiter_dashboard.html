@@ -1,0 +1,581 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard | JOBHUNT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #26334d;
+        }
+
+        .navbar {
+            background: #1746a2;
+        }
+
+        .sidebar {
+            background: white;
+            min-height: 85vh;
+            border-radius: 15px;
+            padding: 25px 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 10px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #e8efff;
+            color: #1746a2;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1746a2;
+        }
+
+        .content-card {
+            border: none;
+            border-radius: 15px;
+        }
+
+        .post-btn {
+            background: #1746a2;
+            color: white;
+            border-radius: 8px;
+            padding: 11px 22px;
+        }
+
+        .post-btn:hover {
+            background: #10377f;
+            color: white;
+        }
+
+        .action-btn {
+            font-size: 13px;
+            margin: 2px;
+        }
+
+        .jobs-table th,
+        .jobs-table td {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+        }
+
+        .stat-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        .stat-link:hover {
+            color: inherit;
+        }
+
+        .applications-card {
+            border-left: 5px solid #1746a2;
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar .container-fluid {
+                padding: 12px !important;
+            }
+
+            .navbar-brand {
+                font-size: 23px !important;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+            .card-body {
+                padding: 20px !important;
+            }
+
+            .sidebar {
+                padding: 15px;
+            }
+
+            .sidebar a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark">
+
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand fw-bold fs-3" href="/">
+                JOBHUNT.
+            </a>
+
+            <div class="text-white">
+
+                Welcome, {{ request.user.username }}
+
+                <a href="{% url 'logout' %}" class="btn btn-light btn-sm ms-2">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <div class="container-fluid py-4 px-4">
+
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-2 mb-4">
+
+                <div class="sidebar shadow-sm">
+
+                    <h5 class="fw-bold mb-4">
+                        Recruiter Panel
+                    </h5>
+
+                    <a href="{% url 'recruiter_dashboard' %}" class="active">
+                        🏠 Dashboard
+                    </a>
+
+                    <a href="{% url 'job_list' %}">
+                        💼 Browse Jobs
+                    </a>
+
+                    <a href="{% url 'post_job' %}">
+                        ➕ Post a Job
+                    </a>
+
+                    <a href="#my-jobs">
+                        📋 My Posted Jobs
+                    </a>
+
+                    <a href="{% url 'recruiter_applications' %}">
+                        👥 Applications
+                    </a>
+
+                    <a href="{% url 'my_profile' %}">
+                        👤 My Profile
+                    </a>
+
+                    <a href="{% url 'logout' %}">
+                        🚪 Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN CONTENT -->
+            <div class="col-lg-10">
+
+                <h2 class="fw-bold mb-1">
+                    Recruiter Dashboard
+                </h2>
+
+                <p class="text-muted mb-4">
+                    Manage your job postings and candidate applications.
+                </p>
+
+
+                <!-- MESSAGES -->
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                             role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <!-- STATISTICS -->
+                <div class="row mb-4">
+
+                    <!-- TOTAL JOBS -->
+                    <div class="col-xl-3 col-md-6 mb-3">
+
+                        <div class="card stat-card shadow-sm h-100">
+
+                            <div class="card-body p-4">
+
+                                <h6 class="text-muted">
+                                    Total Jobs Posted
+                                </h6>
+
+                                <div class="stat-number">
+                                    {{ total_jobs|default:0 }}
+                                </div>
+
+                                <small class="text-muted">
+                                    All job postings
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIVE JOBS -->
+                    <div class="col-xl-3 col-md-6 mb-3">
+
+                        <div class="card stat-card shadow-sm h-100">
+
+                            <div class="card-body p-4">
+
+                                <h6 class="text-muted">
+                                    Active Jobs
+                                </h6>
+
+                                <div class="stat-number text-success">
+                                    {{ active_jobs|default:0 }}
+                                </div>
+
+                                <small class="text-muted">
+                                    Currently available
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INACTIVE JOBS -->
+                    <div class="col-xl-3 col-md-6 mb-3">
+
+                        <div class="card stat-card shadow-sm h-100">
+
+                            <div class="card-body p-4">
+
+                                <h6 class="text-muted">
+                                    Inactive Jobs
+                                </h6>
+
+                                <div class="stat-number text-danger">
+                                    {{ inactive_jobs|default:0 }}
+                                </div>
+
+                                <small class="text-muted">
+                                    Deactivated postings
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL APPLICATIONS -->
+                    <div class="col-xl-3 col-md-6 mb-3">
+
+                        <a href="{% url 'recruiter_applications' %}" class="stat-link">
+
+                            <div class="card stat-card applications-card shadow-sm h-100">
+
+                                <div class="card-body p-4">
+
+                                    <h6 class="text-muted">
+                                        Total Applications
+                                    </h6>
+
+                                    <div class="stat-number">
+                                        {{ total_applications|default:0 }}
+                                    </div>
+
+                                    <small class="text-primary fw-semibold">
+                                        View Applications →
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- POST JOB SECTION -->
+                <div class="card content-card shadow-sm mb-4">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Ready to hire?
+                        </h4>
+
+                        <p class="text-muted">
+                            Create a new job opening and find the right candidates.
+                        </p>
+
+                        <a href="{% url 'post_job' %}" class="btn post-btn">
+                            + Post New Job
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MY POSTED JOBS -->
+                <div class="card content-card shadow-sm" id="my-jobs">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-4">
+                            My Posted Jobs
+                        </h4>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle jobs-table">
+
+                                <thead class="table-light">
+
+                                    <tr>
+                                        <th>Job Title</th>
+                                        <th>Company</th>
+                                        <th>Location</th>
+                                        <th>Job Type</th>
+                                        <th>Applications</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for job in jobs %}
+
+                                    <tr>
+
+                                        <td class="fw-semibold">
+                                            {{ job.title }}
+                                        </td>
+
+                                        <td>
+                                            {{ job.company_name }}
+                                        </td>
+
+                                        <td>
+                                            {{ job.location }}
+                                        </td>
+
+                                        <td>
+                                            {{ job.get_job_type_display }}
+                                        </td>
+
+                                        <td>
+
+                                            <a href="{% url 'recruiter_applications' %}"
+                                               class="badge bg-primary text-decoration-none">
+
+                                                {{ job.applications.count }}
+
+                                            </a>
+
+                                        </td>
+
+                                        <td>
+
+                                            {% if job.is_active %}
+
+                                                <span class="badge bg-success">
+                                                    Active
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge bg-danger">
+                                                    Inactive
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <!-- EDIT BUTTON -->
+                                            <a href="{% url 'edit_job' job.id %}"
+                                               class="btn btn-primary btn-sm action-btn">
+
+                                                ✏️ Edit
+
+                                            </a>
+
+
+                                            <!-- ACTIVATE / DEACTIVATE BUTTON -->
+                                            <form method="POST"
+                                                  action="{% url 'toggle_job_status' job.id %}"
+                                                  class="d-inline">
+
+                                                {% csrf_token %}
+
+                                                {% if job.is_active %}
+
+                                                    <button type="submit"
+                                                            class="btn btn-warning btn-sm action-btn">
+
+                                                        Deactivate
+
+                                                    </button>
+
+                                                {% else %}
+
+                                                    <button type="submit"
+                                                            class="btn btn-success btn-sm action-btn">
+
+                                                        Activate
+
+                                                    </button>
+
+                                                {% endif %}
+
+                                            </form>
+
+
+                                            <!-- DELETE BUTTON -->
+                                            <form method="POST"
+                                                  action="{% url 'delete_job' job.id %}"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to delete this job? This action cannot be undone.');">
+
+                                                {% csrf_token %}
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm action-btn">
+
+                                                    🗑️ Delete
+
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    {% empty %}
+
+                                    <tr>
+
+                                        <td colspan="7" class="text-center py-5">
+
+                                            <h5 class="text-muted">
+                                                No Jobs Posted Yet
+                                            </h5>
+
+                                            <p class="text-muted mb-3">
+                                                You haven't posted any jobs yet.
+                                            </p>
+
+                                            <a href="{% url 'post_job' %}"
+                                               class="btn post-btn">
+
+                                                + Post Your First Job
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

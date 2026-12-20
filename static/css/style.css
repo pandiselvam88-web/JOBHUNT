@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8faff;
+    color: #172554;
+}
+
+/* Navbar */
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-weight: 500;
+    margin: 0 10px;
+    color: #334155;
+}
+
+.nav-link:hover {
+    color: #2563eb;
+}
+
+/* Hero Section */
+
+.hero-section {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: white;
+    padding: 110px 20px;
+}
+
+.hero-section h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-section h1 span {
+    color: #facc15;
+}
+
+.hero-section p {
+    font-size: 17px;
+    color: #dbeafe;
+}
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    max-width: 850px;
+    margin-top: 35px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: none;
+    outline: none;
+    color: #172554;
+}
+
+.search-box button {
+    padding: 12px 30px;
+}
+
+/* Categories */
+
+.category-card {
+    background: white;
+    padding: 35px 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(37,99,235,0.15);
+}
+
+.category-card h5 {
+    font-weight: 700;
+}
+
+.category-card p {
+    color: #64748b;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* Featured Jobs */
+
+.job-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.job-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.job-card h5 {
+    font-weight: 700;
+    color: #1e40af;
+}
+
+.job-card p {
+    color: #64748b;
+}
+
+.job-card h6 {
+    font-weight: 700;
+}
+
+/* Companies */
+
+.company-section {
+    background: #eff6ff;
+}
+
+.company-section h4 {
+    font-weight: 800;
+    color: #334155;
+}
+
+/* Footer */
+
+footer {
+    background: #0f172a;
+    color: white;
+}
+
+footer p {
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 75px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 35px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        width: 100%;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .navbar .btn {
+        margin-top: 10px;
+    }
+}

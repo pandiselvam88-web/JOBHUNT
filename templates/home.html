@@ -1,0 +1,885 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JOBHUNT | Find Your Dream Job</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #172554;
+            background: #ffffff;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #334155;
+            font-weight: 600;
+            margin: 0 9px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #172554, #1d4ed8);
+            color: white;
+            padding: 105px 15px 95px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -160px;
+            right: -100px;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -130px;
+            left: -70px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(35px, 5vw, 58px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-section h1 span {
+            color: #93c5fd;
+        }
+
+        .hero-section > .container > .hero-content > p {
+            color: #dbeafe;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .home-search {
+            max-width: 1000px;
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .home-search .form-control,
+        .home-search .form-select {
+            min-height: 50px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .home-search .form-control:focus,
+        .home-search .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .home-search .btn {
+            min-height: 50px;
+            font-weight: 700;
+            border-radius: 9px;
+        }
+
+        .popular-search {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .popular-search span {
+            color: white;
+            font-weight: 700;
+        }
+
+        .section-title {
+            color: #172554;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+        }
+
+        .category-card {
+            background: #f8fafc;
+            padding: 30px 15px;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.08);
+        }
+
+        .category-card h5 {
+            color: #172554;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .category-card p {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        .job-card {
+            height: 100%;
+            padding: 25px;
+            border-radius: 14px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.1);
+            border-color: #bfdbfe;
+        }
+
+        .job-card h5 {
+            color: #172554;
+            font-weight: 750;
+        }
+
+        .job-company {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .job-location {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .job-card .badge {
+            padding: 8px 10px;
+            font-weight: 500;
+        }
+
+        .job-salary {
+            color: #15803d;
+            font-weight: 800;
+        }
+
+        .job-details-btn {
+            margin-top: auto;
+            align-self: flex-start;
+            border-radius: 8px;
+            padding: 9px 20px;
+            font-weight: 600;
+        }
+
+        .company-section {
+            background: #f1f5ff;
+        }
+
+        .company-name {
+            color: #475569;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .company-name:hover {
+            color: #2563eb;
+        }
+
+        .stats-section {
+            background: #172554;
+            color: white;
+            padding: 45px 0;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #93c5fd;
+        }
+
+        .stat-label {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 15px 20px;
+        }
+
+        footer h4 {
+            color: white;
+            font-weight: 800;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 75px 15px;
+            }
+
+            .hero-section h1 {
+                font-size: 37px;
+            }
+
+            .home-search {
+                padding: 15px;
+            }
+
+            .navbar-nav {
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand text-primary text-decoration-none" href="/">
+            JOBHUNT.
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'job_list' %}">
+                        Find Jobs
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">
+                        Categories
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#companies">
+                        Companies
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="d-flex align-items-center flex-wrap gap-2">
+
+                {% if user.is_authenticated %}
+
+                    <span class="me-2 fw-semibold">
+                        Welcome, {{ user.username }}
+                    </span>
+
+                    {% if user.role == 'candidate' %}
+
+                        <a href="{% url 'candidate_dashboard' %}"
+                           class="btn btn-primary">
+                            Dashboard
+                        </a>
+
+                    {% elif user.role == 'recruiter' %}
+
+                        <a href="{% url 'recruiter_dashboard' %}"
+                           class="btn btn-primary">
+                            Dashboard
+                        </a>
+
+                    {% endif %}
+
+                    <a href="{% url 'logout' %}"
+                       class="btn btn-danger">
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-outline-primary">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-primary">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="container text-center">
+
+        <div class="hero-content">
+
+            <h1>
+                Find Your <span>Dream Job</span><br>
+                Build Your Future
+            </h1>
+
+            <p>
+                Discover exciting opportunities and connect with companies
+                that match your skills and ambitions.
+            </p>
+
+
+            <!-- JOB SEARCH -->
+            <form action="{% url 'job_list' %}"
+                  method="GET"
+                  class="home-search mx-auto">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <input type="text"
+                               name="keyword"
+                               class="form-control"
+                               placeholder="Job title, company or skills"
+                               aria-label="Job title, company or skills">
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <input type="text"
+                               name="location"
+                               class="form-control"
+                               placeholder="Enter location"
+                               aria-label="Location">
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <select name="job_type"
+                                class="form-select"
+                                aria-label="Job type">
+
+                            <option value="">All Job Types</option>
+                            <option value="full_time">Full Time</option>
+                            <option value="part_time">Part Time</option>
+                            <option value="internship">Internship</option>
+                            <option value="remote">Remote</option>
+                            <option value="freelance">Freelance</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+
+                            Search Jobs
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+            <p class="popular-search mt-4 mb-0">
+
+                <span>Popular:</span>
+                Python Developer · Web Developer · UI Designer
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="container py-5" id="categories">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-title">
+            Popular Categories
+        </h2>
+
+        <p class="section-subtitle">
+            Explore opportunities across different industries.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4 text-center">
+
+        <div class="col-lg-3 col-md-6 col-6">
+
+            <a href="{% url 'job_list' %}?category=it"
+               class="text-decoration-none">
+
+                <div class="category-card">
+
+                    <h5>💻 IT & Software</h5>
+
+                    <p>Explore Jobs →</p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="col-lg-3 col-md-6 col-6">
+
+            <a href="{% url 'job_list' %}?category=finance"
+               class="text-decoration-none">
+
+                <div class="category-card">
+
+                    <h5>📊 Finance</h5>
+
+                    <p>Explore Jobs →</p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="col-lg-3 col-md-6 col-6">
+
+            <a href="{% url 'job_list' %}?category=design"
+               class="text-decoration-none">
+
+                <div class="category-card">
+
+                    <h5>🎨 Design</h5>
+
+                    <p>Explore Jobs →</p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="col-lg-3 col-md-6 col-6">
+
+            <a href="{% url 'job_list' %}?category=marketing"
+               class="text-decoration-none">
+
+                <div class="category-card">
+
+                    <h5>📢 Marketing</h5>
+
+                    <p>Explore Jobs →</p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED JOBS -->
+<section class="container py-5" id="jobs">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-title">
+            Featured Jobs
+        </h2>
+
+        <p class="section-subtitle">
+            Find the latest opportunities posted by recruiters.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        {% for job in featured_jobs %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="job-card">
+
+                    <h5 class="mb-3">
+                        {{ job.title }}
+                    </h5>
+
+                    <p class="job-company mb-2">
+                        {{ job.company_name }}
+                    </p>
+
+                    <p class="job-location mb-3">
+                        📍 {{ job.location }}
+                    </p>
+
+
+                    <div class="mb-3">
+
+                        <span class="badge bg-primary">
+                            {{ job.get_job_type_display }}
+                        </span>
+
+                        <span class="badge bg-secondary">
+                            {{ job.get_category_display }}
+                        </span>
+
+                    </div>
+
+
+                    <p class="mb-2">
+                        <strong>Experience:</strong>
+                        {{ job.experience }}
+                    </p>
+
+
+                    <p class="mb-2">
+                        <strong>Skills:</strong>
+                        {{ job.skills|truncatechars:60 }}
+                    </p>
+
+
+                    <h6 class="job-salary mt-3 mb-4">
+
+                        {% if job.salary_min or job.salary_max %}
+
+                            ₹{{ job.salary_min|default:"Not specified" }}
+                            -
+                            ₹{{ job.salary_max|default:"Not specified" }}
+
+                        {% else %}
+
+                            Salary not specified
+
+                        {% endif %}
+
+                    </h6>
+
+
+                    <a href="{% url 'job_detail' job.id %}"
+                       class="btn btn-outline-primary job-details-btn">
+
+                        View Details →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        {% empty %}
+
+            <div class="col-12 text-center">
+
+                <div class="alert alert-info p-4">
+
+                    <h5>No Featured Jobs Available</h5>
+
+                    <p class="mb-0">
+                        New job opportunities will appear here when recruiters post jobs.
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="text-center mt-5">
+
+        <a href="{% url 'job_list' %}"
+           class="btn btn-primary px-5 py-2">
+
+            Explore All Jobs →
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+
+                <div class="stat-number">
+                    1000+
+                </div>
+
+                <div class="stat-label">
+                    Career Opportunities
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="stat-number">
+                    100+
+                </div>
+
+                <div class="stat-label">
+                    Hiring Companies
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="stat-number">
+                    500+
+                </div>
+
+                <div class="stat-label">
+                    Successful Candidates
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMPANIES -->
+<section class="company-section py-5" id="companies">
+
+    <div class="container text-center">
+
+        <h2 class="section-title mb-3">
+            Top Companies Hiring
+        </h2>
+
+        <p class="section-subtitle mb-5">
+            Discover career opportunities with leading companies.
+        </p>
+
+
+        <div class="d-flex justify-content-around align-items-center flex-wrap gap-4">
+
+            <h4 class="company-name">Google</h4>
+
+            <h4 class="company-name">Microsoft</h4>
+
+            <h4 class="company-name">Amazon</h4>
+
+            <h4 class="company-name">Infosys</h4>
+
+            <h4 class="company-name">TCS</h4>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <h4>JOBHUNT.</h4>
+
+                <p class="mt-3">
+                    Find your future. Build your career.
+                    Your next opportunity starts here.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <h6 class="text-white fw-bold mb-3">
+                    Quick Links
+                </h6>
+
+                <p>
+                    <a href="/">Home</a>
+                </p>
+
+                <p>
+                    <a href="{% url 'job_list' %}">Find Jobs</a>
+                </p>
+
+                <p>
+                    <a href="{% url 'login' %}">Login</a>
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <h6 class="text-white fw-bold mb-3">
+                    For Job Seekers
+                </h6>
+
+                <p>
+                    <a href="{% url 'register' %}">Create Account</a>
+                </p>
+
+                <p>
+                    <a href="{% url 'job_list' %}">Browse Jobs</a>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr class="border-secondary mt-4">
+
+
+        <div class="text-center">
+
+            <p class="mb-0">
+                © 2026 JOBHUNT. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

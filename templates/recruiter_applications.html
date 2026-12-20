@@ -1,0 +1,569 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Applications | JOBHUNT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #26334d;
+        }
+
+        .navbar {
+            background: #14213d;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand:hover {
+            color: #dce7ff;
+        }
+
+        .page-title {
+            color: #14213d;
+            font-weight: bold;
+        }
+
+        .page-subtitle {
+            color: #7b8498;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .summary-label {
+            color: #7b8498;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .summary-number {
+            color: #1746a2;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .application-card {
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: 0.25s;
+        }
+
+        .application-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+        }
+
+        .candidate-name {
+            color: #1746a2;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .candidate-email {
+            color: #7b8498;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-reviewed {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-shortlisted {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .status-accepted {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #536078;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #7b8498;
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .section-heading {
+            color: #26334d;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .cover-letter-box {
+            background: #f8faff;
+            border-radius: 10px;
+            padding: 15px;
+            color: #68758c;
+            line-height: 1.7;
+        }
+
+        .resume-btn {
+            background: #1746a2;
+            color: white;
+            border-radius: 7px;
+            padding: 9px 17px;
+            font-size: 14px;
+        }
+
+        .resume-btn:hover {
+            background: #10377f;
+            color: white;
+        }
+
+        .download-btn {
+            border-radius: 7px;
+            padding: 9px 17px;
+            font-size: 14px;
+        }
+
+        .status-form {
+            background: #f8faff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .status-form select {
+            max-width: 230px;
+            min-height: 42px;
+        }
+
+        .update-btn {
+            min-height: 42px;
+            padding: 8px 20px;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 55px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .application-card .card-body {
+                padding: 20px !important;
+            }
+
+            .status-form select {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .status-form form button {
+                width: 100%;
+            }
+
+            .resume-btn,
+            .download-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand text-decoration-none" href="/">
+                JOBHUNT.
+            </a>
+
+            <a href="{% url 'recruiter_dashboard' %}" class="btn btn-outline-light btn-sm">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </nav>
+
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h2 class="page-title">Candidate Applications</h2>
+
+            <p class="page-subtitle">
+                View candidate details and manage applications received for your jobs.
+            </p>
+        </div>
+
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <div class="row">
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="summary-card">
+                    <p class="summary-label">Total Applications</p>
+
+                    <h3 class="summary-number">
+                        {{ applications.count }}
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if applications %}
+
+            {% for application in applications %}
+
+                <div class="card application-card">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+
+                            <div>
+
+                                <h5 class="candidate-name mb-1">
+                                    {{ application.candidate.username }}
+                                </h5>
+
+                                <p class="candidate-email mb-0">
+                                    {{ application.candidate.email }}
+                                </p>
+
+                            </div>
+
+
+                            <div>
+
+                                {% if application.status == 'pending' %}
+
+                                    <span class="status status-pending">
+                                        Pending
+                                    </span>
+
+                                {% elif application.status == 'reviewed' %}
+
+                                    <span class="status status-reviewed">
+                                        Reviewed
+                                    </span>
+
+                                {% elif application.status == 'shortlisted' %}
+
+                                    <span class="status status-shortlisted">
+                                        Shortlisted
+                                    </span>
+
+                                {% elif application.status == 'accepted' %}
+
+                                    <span class="status status-accepted">
+                                        Accepted
+                                    </span>
+
+                                {% elif application.status == 'rejected' %}
+
+                                    <span class="status status-rejected">
+                                        Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-pending">
+                                        {{ application.get_status_display }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <h6 class="section-heading mb-3">
+                            Application Information
+                        </h6>
+
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <p class="detail-label">
+                                    Applied Job
+                                </p>
+
+                                <p class="detail-value">
+                                    {{ application.job.title }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <p class="detail-label">
+                                    Company
+                                </p>
+
+                                <p class="detail-value">
+                                    {{ application.job.company_name }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <p class="detail-label">
+                                    Applied Date
+                                </p>
+
+                                <p class="detail-value">
+                                    {{ application.applied_at|date:"d M Y" }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <p class="detail-label">
+                                    Phone
+                                </p>
+
+                                <p class="detail-value">
+                                    {{ application.candidate.phone|default:"Not provided" }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <h6 class="section-heading">
+                                Cover Letter
+                            </h6>
+
+                            <div class="cover-letter-box">
+
+                                {{ application.cover_letter|default:"No cover letter provided."|linebreaksbr }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-2">
+
+                            <h6 class="section-heading">
+                                Candidate Resume
+                            </h6>
+
+                            <div class="d-flex flex-wrap gap-2">
+
+                                {% if application.resume %}
+
+                                    <a href="{{ application.resume.url }}"
+                                       target="_blank"
+                                       class="btn resume-btn">
+                                        View Resume
+                                    </a>
+
+                                    <a href="{{ application.resume.url }}"
+                                       download
+                                       class="btn btn-outline-primary download-btn">
+                                        Download Resume
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        Resume not uploaded.
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="status-form">
+
+                            <h6 class="fw-bold mb-3">
+                                Manage Application Status
+                            </h6>
+
+
+                            <form method="POST"
+                                  action="{% url 'update_application_status' application.id %}"
+                                  class="d-flex flex-wrap gap-2 align-items-center">
+
+                                {% csrf_token %}
+
+
+                                <select name="status"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="pending"
+                                        {% if application.status == 'pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="reviewed"
+                                        {% if application.status == 'reviewed' %}selected{% endif %}>
+                                        Reviewed
+                                    </option>
+
+                                    <option value="shortlisted"
+                                        {% if application.status == 'shortlisted' %}selected{% endif %}>
+                                        Shortlisted
+                                    </option>
+
+                                    <option value="accepted"
+                                        {% if application.status == 'accepted' %}selected{% endif %}>
+                                        Accepted
+                                    </option>
+
+                                    <option value="rejected"
+                                        {% if application.status == 'rejected' %}selected{% endif %}>
+                                        Rejected
+                                    </option>
+
+                                </select>
+
+
+                                <button type="submit" class="btn btn-success update-btn">
+                                    Update Status
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <div class="empty-box">
+
+                <div class="empty-icon">
+                    📄
+                </div>
+
+                <h4 class="fw-bold mb-3">
+                    No Applications Yet
+                </h4>
+
+                <p class="text-muted">
+                    Candidates' applications will appear here when they apply for your jobs.
+                </p>
+
+                <a href="{% url 'recruiter_dashboard' %}"
+                   class="btn resume-btn mt-2">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
