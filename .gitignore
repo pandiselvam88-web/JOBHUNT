@@ -19,3 +19,4 @@ resumes/
 *.log
 .DS_Store
 Thumbs.db
+staticfiles/
